@@ -171,7 +171,7 @@ app.on('web-contents-created', (event, contents) => {
     webPreferences.sandbox = true;
 
     // Verify URL being loaded
-    if (!params.src.startsWith('http://localhost') || !params.src.startsWith('http://127.0.0')) {
+    if (!params.src.startsWith('http://localhost') && !params.src.startsWith('http://127.0.0')) {
       event.preventDefault();
     }
   });
