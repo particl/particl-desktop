@@ -67,14 +67,28 @@ For non-developers curious to explore a new world of commerce, binaries can be d
 ## Development
 
 [![Snyk](https://snyk.io/test/github/particl/particl-desktop/badge.svg)](https://snyk.io/test/github/particl/particl-desktop)
-[![Build Status](https://travis-ci.org/particl/particl-desktop.svg?branch=master)](https://travis-ci.org/particl/particl-desktop)
 [![Coverage Status](https://coveralls.io/repos/github/particl/particl-desktop/badge.svg?branch=master)](https://coveralls.io/github/particl/particl-desktop?branch=master)
 [![Code Climate](https://codeclimate.com/github/particl/particl-desktop/badges/gpa.svg)](https://codeclimate.com/github/particl/particl-desktop)
-[![Greenkeeper badge](https://badges.greenkeeper.io/particl/particl-desktop.svg)](https://greenkeeper.io/)
 
 ### Requirements
 
-[Node.js®](https://nodejs.org/) v16, [git](https://git-scm.com/), and [yarn](https://yarnpkg.com/en/)
+[Node.js®](https://nodejs.org/) v16, [git](https://git-scm.com/), and [yarn](https://yarnpkg.com/en/) v1
+
+* **Node.js 16 is required.** Newer versions (17+) fail during `ng build` / `ng serve` with `ERR_OSSL_EVP_UNSUPPORTED`. If you need other Node versions for other projects, use a version manager such as [nvm](https://github.com/nvm-sh/nvm) (macOS/Linux) or [nvm-windows](https://github.com/coreybutler/nvm-windows):
+
+  ```bash
+  nvm install 16.20.2
+  nvm use 16.20.2
+  node -v   # should print v16.20.2
+  ```
+
+* **Install yarn globally** with `npm install -g yarn@1.22.22`. Running `npx yarn install` instead fails while rebuilding the native `sqlite3` module (`npm ERR! could not determine executable to run`).
+
+#### Windows notes
+
+* If PowerShell refuses to run `npm` (`running scripts is disabled on this system`), allow scripts for your user: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+* Uninstall any standalone Node.js installation before installing nvm-windows, then open a new terminal.
+* Enable long paths in git to avoid errors inside `node_modules`: `git config --global core.longpaths true`.
 
 ### Development install
 
@@ -85,14 +99,14 @@ Clone the repo & fetch the dependencies:
 ```bash
 git clone https://github.com/particl/particl-desktop
 cd particl-desktop
-yarn install
+yarn install --frozen-lockfile
 ```
 
 > Note: The most recent development happens on the `dev` branch. Keep in mind that the development currently happens on a private fork of this repo. This repository is the user interface that works in combination with our [`particl-core`](https://github.com/particl/particl-core).
 
 In the project's folder:
 
-1. Run `ng serve` to start the dev server and keep it running
+1. Run `npx ng serve` to start the dev server and keep it running
 1. In another terminal window, run `yarn run start:electron:dev -testnet --devtools` to start Particl Desktop on testnet (the daemon will be updated and launched automatically)
    * `-testnet` – for running on testnet (omit for running the client on mainnet)
    * `-reindex` – reindexes the blockchain (in case you're stuck)
